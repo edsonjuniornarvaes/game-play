@@ -1,99 +1,77 @@
-<h1 align="center">
-  <img alt="GamePlay" height="80" title="Plant Manager" src="./src/assets/logo.png" />
-</h1>
+# GamePlay
 
-<p align="center">
-  <img alt="License" src="https://img.shields.io/static/v1?label=license&message=MIT&color=E51C44&labelColor=0A1033">
+Aplicativo mobile (NLW Together, 2021) para conectar-se e organizar o momento de jogar com amigos: autenticação com Discord, lista de servidores do usuário, agendamento de partidas por categoria e compartilhamento de convite do servidor.
 
- <img src="https://img.shields.io/static/v1?label=NLW&message=06&color=E51C44&labelColor=0A1033" alt="NLW 06" />
-</p>
+## Stack
 
-![cover](./src/assets/cover.png)
+- React Native 0.89 + React 19.3 + TypeScript
+- Expo SDK 58 (`expo` 58.1.4)
+- React Navigation 7 (stack)
+- Async Storage (usuário e agendamentos locais)
+- Axios (API do Discord), Expo WebBrowser (OAuth), Expo Google Fonts (Inter/Rajdhani)
+- React Native SVG + svg-transformer, Gesture Handler, Linear Gradient
 
-## 💻 Projeto
+## Como rodar
 
-Aplicativo para lhe ajudar a conectar-se e organiza o momento de diversão e jogar com os amigos. Crie grupos para jogar seus games favoritos com seus amigos com esse App que possui autenticação com Discord.
+Pré-requisitos: Node.js atual e o app Expo Go (ou emulador Android/iOS).
 
-## :hammer_and_wrench: Features
-
-- [ ] Autenticação Social OAuth2 com servidor do Discord.
-- [ ] Obtém perfil do usuário cadastro no Discord (username e avatar);
-- [ ] Lista os servidores do Discord que o usuário faz parte;
-- [ ] Permite realizar o agendamento de partidas;
-- [ ] Permite filtrar as partidas por categoria;
-- [ ] Exibe se a partida foi agendada em um servidor próprio (anfitrião) ou em servidores de outros (convidado);
-- [ ] Compartilha o convite para ingressar no servidor do usuário;
-- [ ] Permite redirecionar o usuário para o seu próprio servidor;
-- [ ] Disponibiliza a função de Logout.
-
-## ✨ Tecnologias
-
-- [ ] React Native
-- [ ] Typescript
-- [ ] Expo
-- [ ] Context API
-- [ ] Async Storage
-- [ ] Vector Icons
-- [ ] React Native Svg e Svg Transform
-- [ ] Axios
-- [ ] Gradient colors
-- [ ] OAuth2 Discord
-- [ ] Expo Google Fonts
-- [ ] React Navigation Stack
-- [ ] React Native Gesture Handler
-- [ ] Expo Authentication
-- [ ] React Native Share
-- [ ] Deep Link
-
-## 🔖 Layout
-
-Você pode visualizar o layout do projeto através [desse link](https://www.figma.com/file/0kv33XYjvOgvKGKHBaiR07/GamePlay-NLW-Together?node-id=58913%3A83). É necessário ter conta no [Figma](http://figma.com/) para acessá-lo.
-
-## Executando o projeto
-
-Utilize o **yarn** ou o **npm install** para instalar as dependências do projeto.
-Em seguida, inicie o projeto.
-
-```cl
-expo start
+```bash
+npm install
+cp .env.example .env
+npm start
 ```
 
-Lembre-se de criar o seu App no servidor do Discord para obter as credencias de autenticação. Em seguida, defina no arquivo .env as configurações do seu App (remova o example do arquivo .env.example).
+Crie um app no portal de desenvolvedores do Discord para obter as credenciais e preencha o `.env` (variáveis públicas do Expo):
 
-```cl
-REDIRECT_URI=
-SCOPE=
-RESPONSE_TYPE=
-CLIENT_ID=
-CDN_IMAGE=
+```env
+EXPO_PUBLIC_REDIRECT_URI=
+EXPO_PUBLIC_SCOPE=
+EXPO_PUBLIC_RESPONSE_TYPE=
+EXPO_PUBLIC_CLIENT_ID=
+EXPO_PUBLIC_CDN_IMAGE=
 ```
 
-## 📄 Licença
+## Scripts
 
-Esse projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE.md) para mais detalhes.
+| Script | O que faz |
+| --- | --- |
+| `npm start` | Inicia o Expo |
+| `npm run android` / `npm run ios` / `npm run web` | Inicia o Expo na plataforma |
+| `npm run typecheck` | `tsc --noEmit` |
 
-<br />
+## Estrutura
 
-<div align="center">
-  <small>Desenvolvido por Edson Junior de Andrade - Junho/2021</small>
+```
+App.tsx                  # entrada: fontes, AuthProvider, rotas
+app.json                 # configuração do Expo (scheme: gameplay)
+src/
+  assets/                # imagens e SVGs
+  components/            # Appointment, Avatar, Background, Button, Category, Guild, Header, Profile etc.
+  configs/database.ts    # chaves do Async Storage
+  global/styles/theme.ts # tema (cores/fontes)
+  hooks/auth.tsx         # contexto de autenticação Discord (OAuth2)
+  routes/                # NavigationContainer + stack (Home, AppointmentCreate, AppointmentDetails)
+  screens/               # SignIn, Home, Guilds, AppointmentCreate, AppointmentDetails
+  services/api.ts        # cliente Axios para https://discord.com/api
+  utils/categories.ts    # categorias de jogos
+```
 
-<p align="center">
-  <a href="https://www.facebook.com/edsonjuniornarvaes/" alt="Facebook">
-    <img alt="Facebook" src="https://img.shields.io/badge/Facebook-%231877F2.svg?&style=for-the-badge&logo=Facebook&logoColor=white"/>
-  </a>
-  <a href="https://www.instagram.com/edsonjr.andrade/" alt="Facebook">
-    <img alt="Instagram" src="https://img.shields.io/badge/Instagram-%23E4405F.svg?&style=for-the-badge&logo=Instagram&logoColor=white"/>
-  </a>
-  <a href="https://www.linkedin.com/in/edsonjuniornarvaes" alt="LinkedIn">
-    <img alt="LinkedIn" src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white"/>  
-  </a>
-  <a href="https://edsonjuniornarvaes.medium.com" alt="Medium">
-    <img alt="Medium" src="https://img.shields.io/badge/Medium-%23000000.svg?&style=for-the-badge&logo=Medium&logoColor=white"/>  
-  </a>
-  <a href="mailto:edsonjunior.narvaes@gmail.com" alt="Gmail">
-	<img alt="Gmail" src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" />  
-  </a>
-  <a href="https://www.twitch.tv/edsonjuniornarvaes" alt="Discord">
-    <img alt="Discord" src="https://img.shields.io/badge/Discord-%237289DA.svg?&style=for-the-badge&logo=discord&logoColor=white"/>  
-  </a>
-</p>
+## Funcionalidades
+
+- Autenticação social OAuth2 com Discord e perfil (username/avatar)
+- Lista de servidores do Discord do usuário
+- Agendamento de partidas com filtro por categoria
+- Indicação de anfitrião/convidado, compartilhamento e redirecionamento para o servidor
+- Logout
+
+Layout original no [Figma](https://www.figma.com/file/0kv33XYjvOgvKGKHBaiR07/GamePlay-NLW-Together?node-id=58913%3A83).
+
+## Status
+
+Projeto de estudo (NLW Together, junho/2021), sem deploy em lojas. Em 2026-12-21 as dependências foram atualizadas de Expo SDK 41 para SDK 58 (React 19, React Native 0.89, React Navigation 7), removendo pacotes obsoletos (`expo-app-loading`, `babel-plugin-inline-dotenv`, `expo-random`, `@react-native-community/masked-view`) e migrando o login para `expo-web-browser` + variáveis `EXPO_PUBLIC_*`. O gerenciador de pacotes passa a ser o npm (`package-lock.json`); o `yarn.lock` antigo não é mais atualizado.
+
+Validação nessa atualização: `npm install`, `npx tsc --noEmit` e `npx expo export --platform android` verdes. **O login real com Discord não foi testado** (exige credenciais próprias e aparelho/Expo Go); confira o fluxo OAuth e o `EXPO_PUBLIC_REDIRECT_URI` cadastrado no app do Discord antes de usar.
+
+## Licença
+
+MIT. Desenvolvido por Edson Junior de Andrade.

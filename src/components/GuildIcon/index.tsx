@@ -4,7 +4,7 @@ import { Image, View } from "react-native";
 import { styles } from "./styles";
 import DiscordSvg from "../../assets/discord.svg";
 
-const { CDN_IMAGE } = process.env;
+const CDN_IMAGE = process.env.EXPO_PUBLIC_CDN_IMAGE;
 
 type Props = {
   guildId: string;

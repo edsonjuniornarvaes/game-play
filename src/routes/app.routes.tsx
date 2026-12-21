@@ -6,14 +6,21 @@ import { theme } from "../global/styles/theme";
 import { Home } from "../screens/Home";
 import { AppointmentDetails } from "../screens/AppointmentDetails";
 import { AppointmentCreate } from "../screens/AppointmentCreate";
+import type { AppointmentProps } from "../components/Appointment";
 
-const { Navigator, Screen } = createStackNavigator();
+export type RootStackParamList = {
+  Home: undefined;
+  AppointmentDetails: { guildSelected: AppointmentProps };
+  AppointmentCreate: undefined;
+};
+
+const { Navigator, Screen } = createStackNavigator<RootStackParamList>();
 
 export function AppRoutes() {
   return (
     <Navigator
-      headerMode="none"
       screenOptions={{
+        headerShown: false,
         cardStyle: {
           backgroundColor: theme.colors.secondary100,
         },

@@ -1,12 +1,12 @@
+import "react-native-gesture-handler";
 import React from "react";
-import { StatusBar } from "react-native";
+import { StatusBar } from "expo-status-bar";
 
 import { Inter_400Regular, Inter_500Medium } from "@expo-google-fonts/inter";
 import {
   Rajdhani_500Medium,
   Rajdhani_700Bold,
 } from "@expo-google-fonts/rajdhani";
-import AppLoading from "expo-app-loading";
 import { useFonts } from "expo-font";
 
 import { AuthProvider } from "./src/hooks/auth";
@@ -23,16 +23,12 @@ export default function App() {
   });
 
   if (!fontsLoaded) {
-    return <AppLoading />;
+    return null;
   }
 
   return (
     <Background>
-      <StatusBar
-        barStyle="light-content"
-        backgroundColor="transparent"
-        translucent
-      />
+<StatusBar style="light" />
       <AuthProvider>
         <Routes />
       </AuthProvider>
