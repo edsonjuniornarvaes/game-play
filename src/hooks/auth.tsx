@@ -6,14 +6,14 @@ import React, {
   useEffect,
 } from "react";
 
-import * as AuthSession from "expo-auth-session";
+import * as WebBrowser from "expo-web-browser";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const { SCOPE } = process.env;
-const { CLIENT_ID } = process.env;
-const { CDN_IMAGE } = process.env;
-const { REDIRECT_URI } = process.env;
-const { RESPONSE_TYPE } = process.env;
+const SCOPE = process.env.EXPO_PUBLIC_SCOPE;
+const CLIENT_ID = process.env.EXPO_PUBLIC_CLIENT_ID;
+const CDN_IMAGE = process.env.EXPO_PUBLIC_CDN_IMAGE;
+const REDIRECT_URI = process.env.EXPO_PUBLIC_REDIRECT_URI;
+const RESPONSE_TYPE = process.env.EXPO_PUBLIC_RESPONSE_TYPE;
 
 import { api } from "../services/api";
 import { COLLECTION_USERS } from "../configs/database";
@@ -38,13 +38,6 @@ type AuthProviderProps = {
   children: ReactNode;
 };
 
-type AuthorizationResponse = AuthSession.AuthSessionResult & {
-  params: {
-    access_token?: string;
-    error?: string;
-  };
-};
-
 export const AuthContext = createContext({} as AuthContextData);
 
 function AuthProvider({ children }: AuthProviderProps) {
@@ -57,12 +50,21 @@ function AuthProvider({ children }: AuthProviderProps) {
 
       const authUrl = `${api.defaults.baseURL}/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`;
 
-      const { type, params } = (await AuthSession.startAsync({
+      const result = await WebBrowser.openAuthSessionAsync(
         authUrl,
-      })) as AuthorizationResponse;
+        REDIRECT_URI
+      );
+      const params =
+        result.type === "success"
+          ? Object.fromEntries(
+              new URLSearchParams(
+                result.url.split("#")[1] ?? result.url.split("?")[1] ?? ""
+              )
+            )
+          : ({} as Record<string, string>);
 
-      if (type === "success" && !params.error) {
-        api.defaults.headers.authorization = `Bearer ${params.access_token}`;
+      if (result.type === "success" && !params.error) {
+        api.defaults.headers.common.Authorization = `Bearer ${params.access_token}`;
 
         const userInfo = await api.get("/users/@me");
 
@@ -95,7 +97,7 @@ function AuthProvider({ children }: AuthProviderProps) {
 
     if (storage) {
       const userLogged = JSON.parse(storage) as User;
-      api.defaults.headers.authorization = `Bearer ${userLogged.token}`;
+      api.defaults.headers.common.Authorization = `Bearer ${userLogged.token}`;
 
       setUser(userLogged);
     }

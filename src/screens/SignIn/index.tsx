@@ -17,7 +17,7 @@ export function SignIn() {
     try {
       await signIn();
     } catch (error) {
-      Alert.alert(error);
+      Alert.alert(error instanceof Error ? error.message : "Erro ao autenticar");
     }
   }
 
